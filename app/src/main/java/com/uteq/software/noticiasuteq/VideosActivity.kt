@@ -11,17 +11,16 @@ import android.widget.ListView
 import android.widget.ProgressBar
 import android.widget.SimpleAdapter
 import android.widget.TextView
-import androidx.activity.SystemBarStyle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.net.toUri
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.resource.bitmap.CenterCrop
+import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.uteq.software.noticiasuteq.data.SupabaseManager
 import com.uteq.software.noticiasuteq.models.Video
 import com.uteq.software.noticiasuteq.utils.SupabaseErrorHandler
+import com.uteq.software.noticiasuteq.utils.prepararPantalla
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.query.Order
 import kotlinx.coroutines.CancellationException
@@ -31,17 +30,17 @@ class VideosActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Barras del sistema claras (íconos oscuros) porque el fondo es blanco
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-        )
         setContentView(R.layout.activity_videos)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+        prepararPantalla("UTEQ Noticias")
+        // Logo de YouTube al lado del título, como en el diseño de referencia
+        findViewById<TextView>(R.id.txtBarraTitulo)
+            .setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_youtube, 0, 0, 0)
+
+        // Encabezado verde de la lista (ly_header.xml), igual que en el proyecto del profe
+        val lista = findViewById<ListView>(R.id.lvVideos)
+        val header = layoutInflater.inflate(R.layout.ly_header, lista, false)
+        header.findViewById<TextView>(R.id.txtHeader).text = "Resúmenes semanales en YouTube"
+        lista.addHeaderView(header, null, false)
 
         // Tocar cualquier parte de la tarjeta también abre el video
         findViewById<ListView>(R.id.lvVideos).setOnItemClickListener { parent, _, position, _ ->
@@ -94,6 +93,7 @@ class VideosActivity : AppCompatActivity() {
                                 .load((imagen as String).ifEmpty { null })
                                 .placeholder(gris)
                                 .error(gris)
+                                .transform(CenterCrop(), RoundedCorners(24))
                                 .into(view)
                             view.setOnClickListener { abrirEnlace(url as String) }
                             true

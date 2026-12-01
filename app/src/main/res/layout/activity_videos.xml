@@ -5,81 +5,57 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:background="@color/verde_claro"
     tools:context=".VideosActivity">
 
-    <ImageView
-        android:id="@+id/imageView"
-        android:layout_width="wrap_content"
-        android:layout_height="90dp"
-        android:layout_marginTop="8dp"
-        android:adjustViewBounds="true"
-        android:contentDescription="Logo UTEQ"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/utq" />
-
-    <!-- Título con el logo de YouTube al lado, como en el diseño de referencia -->
-    <TextView
-        android:id="@+id/txtTitulo"
-        android:layout_width="wrap_content"
+    <!-- Barra verde con volver, título y logo (ly_barra.xml) -->
+    <include
+        android:id="@+id/barra"
+        layout="@layout/ly_barra"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:drawablePadding="8dp"
-        android:gravity="center_vertical"
-        android:text="UTEQ Noticias"
-        android:textColor="@color/verde_uteq"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        app:drawableStartCompat="@drawable/ic_youtube"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/imageView" />
-
-    <View
-        android:id="@+id/lineaTitulo"
-        android:layout_width="64dp"
-        android:layout_height="4dp"
-        android:layout_marginTop="4dp"
-        android:background="@drawable/bg_linea_amarilla"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/txtTitulo" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <ProgressBar
         android:id="@+id/progressVideos"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="32dp"
+        android:indeterminateTint="@color/verde_uteq"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/lineaTitulo" />
+        app:layout_constraintTop_toBottomOf="@id/barra" />
 
     <ListView
         android:id="@+id/lvVideos"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="16dp"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
         android:clipToPadding="false"
         android:divider="@android:color/transparent"
-        android:dividerHeight="10dp"
-        android:paddingBottom="8dp"
+        android:dividerHeight="12dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
         android:scrollbars="none"
         app:layout_constraintBottom_toTopOf="@id/txtPie"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/lineaTitulo" />
+        app:layout_constraintTop_toBottomOf="@id/barra" />
 
+    <!-- Pie verde -->
     <TextView
         android:id="@+id/txtPie"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        android:text="UTEQ 2025"
-        android:textColor="@color/gris_texto"
+        android:background="@color/verde_oscuro"
+        android:gravity="center"
+        android:padding="10dp"
+        android:text="UTEQ 2025 · Universidad Técnica Estatal de Quevedo"
+        android:textColor="@color/white"
         android:textSize="12sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

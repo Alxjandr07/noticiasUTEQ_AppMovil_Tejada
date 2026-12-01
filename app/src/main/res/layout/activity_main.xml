@@ -5,33 +5,31 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:background="@color/verde_claro"
     tools:context=".MainActivity">
 
-    <ImageView
-        android:id="@+id/imageView"
-        android:layout_width="wrap_content"
-        android:layout_height="140dp"
-        android:layout_marginTop="40dp"
-        android:adjustViewBounds="true"
-        android:contentDescription="Logo UTEQ"
+    <!-- Barra verde con título y logo (en el inicio no se muestra el botón de volver) -->
+    <include
+        android:id="@+id/barra"
+        layout="@layout/ly_barra"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/utq" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
-        android:id="@+id/txtTitulo"
+        android:id="@+id/txtBienvenida"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="Comunicación UTEQ"
-        android:textColor="@color/verde_uteq"
-        android:textSize="26sp"
+        android:layout_marginTop="28dp"
+        android:text="¡Bienvenido!"
+        android:textColor="@color/verde_oscuro"
+        android:textSize="24sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/imageView" />
+        app:layout_constraintTop_toBottomOf="@id/barra" />
 
     <View
         android:id="@+id/lineaTitulo"
@@ -41,14 +39,17 @@
         android:background="@drawable/bg_linea_amarilla"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/txtTitulo" />
+        app:layout_constraintTop_toBottomOf="@id/txtBienvenida" />
 
     <TextView
         android:id="@+id/txtSubtitulo"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:text="Selecciona una sección"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="32dp"
+        android:gravity="center"
+        android:text="Entérate de las noticias, los resúmenes semanales y la revista mensual de la UTEQ"
         android:textColor="@color/gris_texto"
         android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -58,13 +59,20 @@
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnNoticias"
         android:layout_width="0dp"
-        android:layout_height="60dp"
+        android:layout_height="64dp"
         android:layout_marginStart="24dp"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="28dp"
         android:layout_marginEnd="24dp"
+        android:backgroundTint="@color/verde_uteq"
         android:text="Noticias UTEQ"
         android:textSize="16sp"
-        app:cornerRadius="12dp"
+        app:cornerRadius="16dp"
+        app:elevation="4dp"
+        app:icon="@drawable/ic_web"
+        app:iconGravity="textStart"
+        app:iconPadding="12dp"
+        app:iconSize="26dp"
+        app:iconTint="@color/amarillo_uteq"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/txtSubtitulo" />
@@ -72,13 +80,19 @@
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnVideos"
         android:layout_width="0dp"
-        android:layout_height="60dp"
+        android:layout_height="64dp"
         android:layout_marginStart="24dp"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="14dp"
         android:layout_marginEnd="24dp"
-        android:text="Resúmenes semanales (YouTube)"
+        android:backgroundTint="@color/verde_oscuro"
+        android:text="Resúmenes semanales"
         android:textSize="16sp"
-        app:cornerRadius="12dp"
+        app:cornerRadius="16dp"
+        app:icon="@drawable/ic_youtube"
+        app:iconGravity="textStart"
+        app:iconPadding="12dp"
+        app:iconSize="26dp"
+        app:iconTint="@null"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/btnNoticias" />
@@ -86,24 +100,33 @@
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnRevistas"
         android:layout_width="0dp"
-        android:layout_height="60dp"
+        android:layout_height="64dp"
         android:layout_marginStart="24dp"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="14dp"
         android:layout_marginEnd="24dp"
+        android:backgroundTint="@color/verde_uteq"
         android:text="Revista Mensual UTEQ"
         android:textSize="16sp"
-        app:cornerRadius="12dp"
+        app:cornerRadius="16dp"
+        app:icon="@drawable/ic_pdf"
+        app:iconGravity="textStart"
+        app:iconPadding="12dp"
+        app:iconSize="26dp"
+        app:iconTint="@color/amarillo_uteq"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/btnVideos" />
 
+    <!-- Pie verde -->
     <TextView
         android:id="@+id/txtPie"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
-        android:text="UTEQ 2025"
-        android:textColor="@color/gris_texto"
+        android:background="@color/verde_oscuro"
+        android:gravity="center"
+        android:padding="10dp"
+        android:text="UTEQ 2025 · Universidad Técnica Estatal de Quevedo"
+        android:textColor="@color/white"
         android:textSize="12sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

@@ -1,6 +1,7 @@
 package com.uteq.software.noticiasuteq
 
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.drawable.ColorDrawable
@@ -11,17 +12,16 @@ import android.widget.ListView
 import android.widget.ProgressBar
 import android.widget.SimpleAdapter
 import android.widget.TextView
-import androidx.activity.SystemBarStyle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.net.toUri
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.resource.bitmap.CenterCrop
+import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.uteq.software.noticiasuteq.data.SupabaseManager
 import com.uteq.software.noticiasuteq.models.Noticia
 import com.uteq.software.noticiasuteq.utils.SupabaseErrorHandler
+import com.uteq.software.noticiasuteq.utils.prepararPantalla
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.query.Columns
 import io.github.jan.supabase.postgrest.query.Order
@@ -32,17 +32,14 @@ class NoticiasActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Barras del sistema claras (íconos oscuros) porque el fondo es blanco
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-        )
         setContentView(R.layout.activity_noticias)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+        prepararPantalla("Noticias UTEQ")
+
+        // Encabezado verde de la lista (ly_header.xml), igual que en el proyecto del profe
+        val lista = findViewById<ListView>(R.id.lvNoticias)
+        val header = layoutInflater.inflate(R.layout.ly_header, lista, false)
+        header.findViewById<TextView>(R.id.txtHeader).text = "Últimas 10 noticias"
+        lista.addHeaderView(header, null, false)
 
         // Tocar cualquier parte de la tarjeta también abre la noticia
         findViewById<ListView>(R.id.lvNoticias).setOnItemClickListener { parent, _, position, _ ->
@@ -103,12 +100,15 @@ class NoticiasActivity : AppCompatActivity() {
                                 .load(valor.ifEmpty { null })
                                 .placeholder(gris)
                                 .error(gris)
+                                .transform(CenterCrop(), RoundedCorners(24))
                                 .into(view)
                             true
                         }
-                        // Color de la categoría (por ejemplo "#5A884B")
+                        // Color de fondo de la etiqueta de la categoría (por ejemplo "#5A884B")
                         view.id == R.id.txtCategoria && valor.startsWith("#") -> {
-                            runCatching { (view as TextView).setTextColor(Color.parseColor(valor)) }
+                            runCatching {
+                                view.backgroundTintList = ColorStateList.valueOf(Color.parseColor(valor))
+                            }
                             true
                         }
                         // Enlace subrayado que abre la noticia en el navegador
