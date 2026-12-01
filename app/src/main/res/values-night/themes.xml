@@ -1,0 +1,4 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- En modo oscuro se mantiene el diseño claro verde y blanco -->
+    <style name="Base.Theme.NoticiasUTEQ" parent="Theme.Material3.Light.NoActionBar" />
+</resources>
